@@ -1,0 +1,8 @@
+{
+  "name": "Eden Complex Command Center",
+  "description": "Simulation and control interface for the Reticulum-8024 Pyramidal Tetrahedral Quantum Processor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

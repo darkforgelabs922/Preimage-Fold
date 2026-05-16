@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Playfair Display", "Georgia", serif;
+
+  --color-eden-bg: #080808;
+  --color-eden-card: #111111;
+  --color-eden-accent: #F27D26;
+  --color-eden-accent-dim: rgba(242, 125, 38, 0.2);
+  --color-eden-success: #10b981;
+  --color-eden-warning: #f59e0b;
+  --color-eden-danger: #ef4444;
+  --color-eden-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-eden-bg text-[#e0e0e0] font-sans antialiased overflow-hidden;
+  }
+}
+
+@layer components {
+  .terminal-text {
+    @apply font-mono text-[10px] leading-tight tracking-[0.2em] uppercase opacity-50;
+  }
+  
+  .glass-panel {
+    @apply bg-eden-card border border-eden-border rounded-none shadow-2xl;
+  }
+
+  .serif {
+    @apply font-serif italic;
+  }
+
+  .mono {
+    @apply font-mono text-[11px] tracking-wider;
+  }
+
+  .stat-bar {
+    @apply h-1 bg-white/5 rounded-none overflow-hidden;
+  }
+
+  .stat-fill {
+    @apply h-full bg-eden-accent;
+  }
+
+  .lattice-node {
+    @apply w-2 h-2 rounded-full bg-white/5;
+  }
+
+  .lattice-node-active {
+    @apply bg-eden-accent shadow-[0_0_8px_var(--color-eden-accent)];
+  }
+
+  .lattice-node-neglecton {
+    @apply bg-eden-danger rounded-none rotate-45;
+  }
+
+  .animate-glitch {
+    animation: glitch 0.2s cubic-bezier(.25,.46,.45,.94) both infinite;
+  }
+
+  .signal-interference {
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03),
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    background-size: 100% 2px;
+    animation: scan-line 4s linear infinite;
+  }
+}
+
+@keyframes scan-line {
+  from { background-position: 0 0; }
+  to { background-position: 0 100%; }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+/* Custom scrollbar for terminal */
+::-webkit-scrollbar {
+  width: 2px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-eden-border;
+}
